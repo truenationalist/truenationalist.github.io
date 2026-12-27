@@ -150,7 +150,7 @@ footer{background:var(--page-navy);color:#C9D3E2;padding:44px 0;font-size:15px}f
 @media (prefers-reduced-motion:reduce){.ready #spark{animation:none}.card{transition:none}}
 </style>
 <nav class="toc"><div class="wrap">
-<button data-go="s-gif">At a Glance</button><button data-go="s-map">Then &amp; Now</button><button data-go="s-index">Growth Multiplied</button><button data-go="s-econ">Economy</button><button data-go="s-pov">Poverty</button><button data-go="s-infra">Infrastructure</button><button data-go="s-energy">Energy</button><button data-go="s-welfare">Welfare</button><button data-go="s-health">Health &amp; education</button><button data-go="s-agri">Farms</button><button data-go="s-sec">Security &amp; standing</button><button data-go="s-tl">Landmark Reforms</button><button data-go="s-visitors">Visitors</button><button data-go="s-explore">Complete Record</button>
+<button data-go="s-gif">At a Glance</button><button data-go="s-map">Then &amp; Now</button><button data-go="s-index">Growth Multiplied</button><button data-go="s-econ">Economy</button><button data-go="s-pov">Poverty</button><button data-go="s-infra">Infrastructure</button><button data-go="s-energy">Energy</button><button data-go="s-welfare">Welfare</button><button data-go="s-health">Health &amp; education</button><button data-go="s-agri">Farms</button><button data-go="s-sec">Security &amp; standing</button><button data-go="s-tl">Landmark Reforms</button><button data-go="s-visitors" style="display:none">Visitors</button><button data-go="s-explore">Complete Record</button>
 </div></nav>
 
 <section id="s-gif" class="dark"><div class="wrap">
@@ -206,12 +206,8 @@ footer{background:var(--page-navy);color:#C9D3E2;padding:44px 0;font-size:15px}f
  <button class="more" id="more">Show all</button>
 </div></section>
 
-<section id="s-visitors"><div class="wrap">
- <div class="sh"><div class="n">Visitors</div><div><h2>Join <span id="vc-total">thousands of</span> readers following India's progress.</h2><p>Visitor statistics are collected anonymously, without cookies or personal data.</p></div></div>
- <div class="panel"><h3>Readership</h3><p class="sub">Total page views since launch</p>
-  <div style="font:700 clamp(40px,6vw,72px) var(--page-display);color:var(--page-saffron-2)" id="vc-big">—</div>
-  <a class="dl" href="https://truenationalist.goatcounter.com" target="_blank" rel="noopener">View day-wise statistics</a>
-  <div class="src">Anonymous, cookie-free analytics by GoatCounter.</div></div>
+<section id="s-visitors" style="display:none"><div class="wrap">
+ <div class="sh"><div class="n">Visitors</div><div><h2><span id="vc-big">0</span> visits and counting.</h2><p>Citizens across India and abroad exploring a record of national progress.</p></div></div>
 </div></section>
 
 <footer><div class="wrap"><h3>Data &amp; Sources</h3><p>Figures were compiled in December 2026. Most come from official Government of India sources (PIB, ministry year-end reviews, Parliament replies), with independent figures where available from the World Bank, UNDP, WHO, WIPO and UNESCO. Lines join published figures only; no in-between years are estimated. Financial-year figures are plotted at the year in which the financial year ends (FY2013-14 = 2014). The Maoist-violence series uses the Home Ministry's current definition, which starts in 2019. Some series changed method over these years (new GDP and CPI base years; state roads renamed as national highways), and some baselines start after 2014. The portrait is the official photograph from the Prime Minister's Office. Illustrations are AI-generated artwork. Visitor counts use GoatCounter, which sets no cookies and stores no personal data.</p></div></footer>
@@ -337,7 +333,8 @@ document.querySelectorAll('.cu').forEach(el=>{const to=parseFloat(el.dataset.to)
 
 /* visitor counter (GoatCounter, cookie-free) */
 (function(){fetch('https://truenationalist.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.count)return;
- document.getElementById('vc-big').textContent=d.count;document.getElementById('vc-total').textContent=d.count;}).catch(()=>{});})();
+ document.getElementById('vc-big').textContent=d.count;document.getElementById('s-visitors').style.display='';
+ const b=document.querySelector('nav.toc button[data-go="s-visitors"]');if(b)b.style.display='';}).catch(()=>{});})();
 document.body.classList.add('ready');
 </script>
 <script data-goatcounter="https://truenationalist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
